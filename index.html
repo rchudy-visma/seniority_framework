@@ -152,6 +152,7 @@
                     <button data-tab="responsibilities" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Core Responsibilities</button> <!-- Adjusted padding -->
                     <button data-tab="soft-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Soft Skills</button>
                     <button data-tab="hard-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Hard Skills</button>
+                    <button data-tab="ai-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">AI Skills</button>
                     <button data-tab="engagement" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Engagement</button>
                     <button data-tab="growth" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Growth Path</button>
                 </nav>
@@ -219,6 +220,24 @@
                         <div id="hard-skills-details" class="p-5 rounded-lg border border-gray-200 bg-white min-h-[200px] shadow-sm"> <!-- Enhanced detail panel -->
                             <p class="text-gray-500">Select a skill on the left to see more details.</p>
                         </div>
+                    </div>
+                </section>
+
+                <section id="ai-skills-content" class="content-section">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">AI Skills</h2>
+                        <p class="mt-1 text-gray-600">How we expect engineers to use AI at each seniority level: a shared baseline for everyone, the focus for your level, and how the competencies grow from Junior to Senior.</p>
+                    </div>
+                    <div id="ai-principle" class="callout p-5 rounded-md mb-8"></div>
+                    <h3 class="text-lg font-bold mb-1 text-gray-800">Universal Baseline</h3>
+                    <p class="text-gray-600 mb-4">Every engineer, at every level, is expected to develop these capabilities.</p>
+                    <div id="ai-baseline" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"></div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Your Level's Focus</h3>
+                    <div id="ai-progression" class="grid grid-cols-3 gap-2 mb-4"></div>
+                    <div id="ai-role" class="p-5 rounded-lg border border-gray-200 bg-white shadow-sm mb-10"></div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Competency Matrix</h3>
+                    <div class="overflow-x-auto rounded-lg border border-gray-200">
+                        <table id="ai-matrix" class="w-full text-left text-sm"></table>
                     </div>
                 </section>
 
@@ -363,6 +382,61 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'ios', name: 'iOS', owner: 'Danko, Sulek', url: 'https://docs.google.com/spreadsheets/d/16yEn2s_YrnXTF07V5N7JDtZ3oYa5PrvgOK30T6PCTPg/edit?gid=0#gid=0' },
             { id: 'android', name: 'Android', owner: 'Katona, Richter, Dobransky', url: 'https://docs.google.com/spreadsheets/d/138d_SOHWRJD66Q0woPIKT9wBfKcj7RyXwOqP80aiXmc/edit?gid=0#gid=0' }
         ],
+        ai: {
+            principle: {
+                title: "Core Principle: AI Amplifies Engineers, It Doesn't Replace Them",
+                desc: "Strong engineering expertise, including architecture, system design, DevOps, infrastructure, and debugging, remains our core baseline. AI fluency is an essential productivity multiplier that enables engineers to deliver value faster, explore solutions more effectively, and automate repetitive work. We evaluate engineers on their ability to combine AI capabilities with technical judgment, critical thinking, and end-to-end ownership. The expectation is not simply to use AI, but to use it effectively, safely, and responsibly to improve engineering outcomes."
+            },
+            baseline: [
+                { title: 'AI Fundamentals', desc: 'Understand basic LLM concepts, tokens, context windows, limitations, hallucinations, and effective prompting and context provision.' },
+                { title: 'AI Workflows', desc: 'Understand how AI agents, tool usage, the Model Context Protocol (MCP), custom skills, and automated workflows can support software engineering.' },
+                { title: 'Verification and Quality', desc: 'Critically evaluate AI-generated output and validate correctness through testing, code review, and deterministic checks.' },
+                { title: 'Security and Privacy', desc: 'Understand data boundaries, approved tools, credential handling, intellectual property considerations, and the risks of sharing sensitive information with external models.' }
+            ],
+            roles: {
+                junior: {
+                    stage: 'AI-Assisted Learning',
+                    mainFocus: 'Main focus is to move from AI-assisted learning to AI delegation',
+                    focus: 'Learn, understand, and execute tasks with AI assistance and delegation',
+                    points: [
+                        'Uses AI to build domain knowledge and understand unfamiliar code.',
+                        'Delegates simple, well-defined tasks to AI with appropriate guidance.',
+                        'Explains generated code, identifies errors, and runs tests to verify correctness.',
+                        'Critically evaluates AI output rather than blindly trusting it.',
+                        'Actively shares pain points, limitations, and opportunities to improve AI workflows.'
+                    ]
+                },
+                medior: {
+                    stage: 'AI Delegation',
+                    mainFocus: 'Main focus is excellence in AI delegation',
+                    focus: 'Independently delegate work to AI and deliver complete stories',
+                    points: [
+                        'Provides sufficient context, decomposes work into manageable tasks, and validates AI-generated results.',
+                        'Takes full ownership of end-to-end delivery, from implementation to testing and integration.',
+                        'Operates autonomously, requiring minimal guidance or intervention.',
+                        'Establishes and relies on deterministic quality checks, such as unit tests, linters, and commit hooks, to validate AI-generated code.'
+                    ]
+                },
+                senior: {
+                    stage: 'AI Orchestration',
+                    mainFocus: 'Main focus is on AI delegation and orchestration',
+                    focus: 'Orchestrate AI-driven engineering workflows to maximize team effectiveness',
+                    points: [
+                        'Designs and optimizes reusable AI workflows, agent configurations, and custom tooling.',
+                        'Makes complex technical decisions, evaluating architectural trade-offs, limitations, and risks when leveraging AI.',
+                        'Improves team engineering practices and establishes quality, security, and reliability guardrails for AI-assisted development.',
+                        'Enables other engineers to adopt effective AI workflows and continuously improve team productivity.'
+                    ]
+                }
+            },
+            matrix: [
+                { competency: 'Core Focus', junior: 'Assisted Learning & Task Delegation', medior: 'Autonomous Story Execution', senior: 'Feature Delegation & Goal Orchestration' },
+                { competency: 'AI Tooling & Setup', junior: 'Uses team-provided AI tools for daily tasks', medior: 'Uses team tools and submits PRs to fix/improve them', senior: 'Maintains shared team AI tools and builds custom utilities' },
+                { competency: 'Technical Quality & Testing', junior: 'Verifies output; avoids blind trust', medior: 'Relies on deterministic automation (unit tests, linters)', senior: 'Evaluates system trade-offs & security implications' },
+                { competency: 'Domain Scope', junior: 'Focuses on fundamental concepts', medior: 'Deepens system architecture knowledge', senior: 'Applies AI flexibly across technical domains' },
+                { competency: 'Expectations', junior: 'No prior experience required', medior: 'Practical AI experience preferred', senior: 'Deep understanding of AI pros/cons' }
+            ]
+        },
         levels: {
             junior: {
                 softSkills: {
@@ -654,6 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateResponsibilities();
         updateSoftSkills(levelData.softSkills);
         updateHardSkills();
+        updateAiSkills();
         updateEngagement(levelData.engagement);
         updateGrowthPath(levelData.growth);
         updateActiveTab();
@@ -746,6 +821,41 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
              initEngagementChart(); 
         }
+    }
+
+    function updateAiSkills() {
+        const ai = data.ai;
+        const levelKeys = ['junior', 'medior', 'senior'];
+        const levelNames = { junior: 'Junior', medior: 'Medior', senior: 'Senior' };
+        const role = ai.roles[currentLevel];
+
+        document.getElementById('ai-principle').innerHTML = `<h3 class="text-lg font-bold text-[#004469]">${ai.principle.title}</h3><p class="text-gray-700 mt-2">${ai.principle.desc}</p>`;
+        document.getElementById('ai-baseline').innerHTML = ai.baseline.map(b => createCard(b.title, b.desc)).join('');
+
+        document.getElementById('ai-progression').innerHTML = levelKeys.map(key => {
+            const active = key === currentLevel;
+            return `<div class="p-3 rounded-md text-center border ${active ? 'border-2 border-[#005581] bg-[#E6F0F6]' : 'border-gray-200 bg-white'}">
+                <div class="text-xs uppercase tracking-wide ${active ? 'text-[#005581] font-semibold' : 'text-gray-500'}">${levelNames[key]}</div>
+                <div class="text-sm ${active ? 'font-semibold text-gray-800' : 'text-gray-600'}">${ai.roles[key].stage}</div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('ai-role').innerHTML = `
+            <h4 class="text-lg font-bold text-[#005581]">${levelNames[currentLevel]} Engineer</h4>
+            <p class="text-sm font-semibold text-[#009BAA] mt-1">${role.mainFocus}</p>
+            <p class="text-gray-800 font-semibold mt-3">Focus: ${role.focus}</p>
+            <ul class="list-disc list-outside space-y-1 mt-2 ml-5">${role.points.map(p => `<li class="text-gray-600">${p}</li>`).join('')}</ul>`;
+
+        const cellClass = key => key === currentLevel ? 'bg-[#E6F0F6] text-gray-800 font-medium' : 'hidden md:table-cell text-gray-600';
+        document.getElementById('ai-matrix').innerHTML = `
+            <thead class="bg-[#005581]"><tr>
+                <th class="p-3 text-xs font-semibold uppercase tracking-wide text-white">Competency</th>
+                ${levelKeys.map(key => `<th class="p-3 text-xs font-semibold uppercase tracking-wide text-white ${key === currentLevel ? '' : 'hidden md:table-cell'}">${levelNames[key]} Engineer</th>`).join('')}
+            </tr></thead>
+            <tbody>${ai.matrix.map(row => `<tr class="border-t border-gray-200">
+                <td class="p-3 font-semibold text-gray-800">${row.competency}</td>
+                ${levelKeys.map(key => `<td class="p-3 ${cellClass(key)}">${row[key]}</td>`).join('')}
+            </tr>`).join('')}</tbody>`;
     }
 
     function updateGrowthPath(growthData) {
