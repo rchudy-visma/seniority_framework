@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visma Labs - Seniority Framework</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Using Arial as fallback for Visma Din -->
-    <link href="https://fonts.googleapis.com/css2?family=Arial:wght@400;700&display=swap" rel="stylesheet"> 
-    
+    <!-- Pinned versions: an unpinned CDN URL would pick up breaking major releases -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+
     <!-- Visma Colors (approximated with Tailwind/Hex) -->
     <!-- Primary: Marine Blue #005581 -->
     <!-- Secondary: Cypress #009BAA -->
@@ -164,11 +161,7 @@
                         <h2 class="text-2xl font-bold text-gray-800">Foundational Duties</h2>
                         <p class="mt-1 text-gray-600">This section outlines the basic duties and responsibilities required of every employee at Visma Labs, regardless of their seniority level. These expectations, derived from labor laws and internal policies, form the professional foundation upon which all other skills are built.</p>
                     </div>
-                    <!-- === UPDATED LAYOUT FOR RESPONSIBILITIES === -->
-                    <div id="responsibilities-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Content will be injected here by JS -->
-                    </div>
-                    <!-- === END OF UPDATE === -->
+                    <div id="responsibilities-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
                 </section>
 
                 <section id="soft-skills-content" class="content-section">
@@ -204,14 +197,12 @@
                             <div class="ml-3 flex-grow">
                                 <label for="tech-select" class="block text-base font-semibold">Select Technology Stack</label>
                                 <select id="tech-select" name="tech-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#005581] focus:border-[#005581] sm:text-sm rounded-md shadow-sm"></select>
-                                <!-- === ADDED DYNAMIC LINK === -->
                                 <a id="tech-sheet-link" href="#" target="_blank" class="mt-3 inline-flex items-center text-sm font-semibold text-[#005581] hover:text-[#004469] underline" style="display: none;">
                                     View Full Technical Profile
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                     </svg>
                                 </a>
-                                <!-- === END OF UPDATE === -->
                             </div>
                         </div>
                     </div>
@@ -324,15 +315,12 @@
 document.addEventListener('DOMContentLoaded', () => {
     // --- Chart Colors based on Visma Palette ---
     const vismaMarine = '#005581';
-    const vismaCypress = '#009BAA';
-    const vismaRose = '#E6007E'; // Accent
     const vismaMarineLight = 'rgba(0, 85, 129, 0.2)'; // Lighter for radar bg
     const vismaCypressLight = 'rgba(0, 155, 170, 0.6)'; // Lighter for bars
     const vismaMarineMedium = 'rgba(0, 68, 105, 0.6)'; // Medium Marine for bars
     const vismaMarineDark = 'rgba(0, 40, 64, 0.4)'; // Darker Marine for bars
 
     const data = {
-        // === UPDATED RESPONSIBILITIES DATA STRUCTURE ===
         responsibilities: [
             { 
                 groupTitle: 'Workplace & Conduct',
@@ -363,7 +351,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             }
         ],
-        // === END OF UPDATE ===
         technologies: [
             { id: 'dotnet', name: '.NET / C#', owner: 'TBD', url: 'https://docs.google.com/spreadsheets/d/152gCY-99JF-_DOuOxjgnsuFQZwXffZNPLn5iXbTAovE/edit?gid=2056326054#gid=2056326054' },
             { id: 'java', name: 'Java', owner: 'TBD', url: 'https://docs.google.com/spreadsheets/d/1c1sK6TeMpuVn1cyWvJOgMj-vDOqUsI5RYZ4Rn4Lckfw/edit?gid=628642450#gid=628642450' },
@@ -706,12 +693,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const hardSkillsDetailsEl = document.getElementById('hard-skills-details');
     const techSheetLinkEl = document.getElementById('tech-sheet-link');
 
-    function createCard(title, description) {
-        return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${description}</p></div>`;
+    // Data strings mark code with `backticks`; render those spans as <code>.
+    function formatCode(text) {
+        return text.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-gray-100 text-[#004469] text-[0.9em]">$1</code>');
     }
-    
+
+    function createCard(title, description) {
+        return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
+    }
+
     function createSkillCard(title, description, index) {
-        return `<div class="skill-card p-4 rounded-md border border-gray-200" data-index="${index}"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${description}</p></div>`;
+        return `<div class="skill-card p-4 rounded-md border border-gray-200" data-index="${index}"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
     }
 
     function createGrowthItem(title, description) {
@@ -786,7 +778,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (skillData) {
             let detailsHtml = `<h3 class="text-lg font-semibold mb-3 text-gray-800">${skillData.skill}</h3>`;
             if (skillData.details && skillData.details.length > 0) {
-                detailsHtml += `<ul class="list-disc list-outside space-y-2 text-gray-600 ml-5">${skillData.details.map(d => `<li>${d}</li>`).join('')}</ul>`;
+                detailsHtml += `<ul class="list-disc list-outside space-y-2 text-gray-600 ml-5">${skillData.details.map(d => `<li>${formatCode(d)}</li>`).join('')}</ul>`;
             } else {
                 detailsHtml += `<p class="text-gray-500 italic">No detailed competencies have been defined for this skill yet.</p>`;
             }
@@ -871,10 +863,10 @@ document.addEventListener('DOMContentLoaded', () => {
         softSkillsChart = new Chart(ctx, {
             type: 'radar',
             data: {
-                labels: ['Communication & Empathy', 'Problem-Solving', 'Self-Management', 'Collaboration', 'Ownership'],
+                labels: data.levels[currentLevel].softSkills.details.map(s => s.skill),
                 datasets: [{
                     label: 'Expected Proficiency',
-                    data: data.levels.junior.softSkills.scores,
+                    data: data.levels[currentLevel].softSkills.scores,
                     backgroundColor: vismaMarineLight,
                     borderColor: vismaMarine,
                     pointBackgroundColor: vismaMarine,
@@ -922,15 +914,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initEngagementChart() {
         const ctx = document.getElementById('engagementChart').getContext('2d');
-        const levelData = data.levels[currentLevel];
-        const initialScores = levelData?.engagement?.scores || [1, 1, 1]; 
-        
+        const engagementData = data.levels[currentLevel].engagement;
+
         engagementChart = new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: ['Team & Product', 'Visma Labs Community', 'Visma-wide Engagement'],
-                datasets: [{ 
-                    data: initialScores, 
+                labels: engagementData.details.map(d => d.area),
+                datasets: [{
+                    data: engagementData.scores,
                     backgroundColor: [vismaCypressLight, vismaMarineMedium, vismaMarineDark],
                     borderWidth: 0
                  }]
@@ -963,16 +954,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     seniorityNav.addEventListener('click', (e) => {
-        if (e.target.tagName === 'BUTTON') {
-            currentLevel = e.target.dataset.level;
+        const button = e.target.closest('button[data-level]');
+        if (button) {
+            currentLevel = button.dataset.level;
             updateActiveNav();
             updateContent();
         }
     });
 
     tabsNav.addEventListener('click', (e) => {
-        if (e.target.tagName === 'BUTTON') {
-            currentTab = e.target.dataset.tab;
+        const button = e.target.closest('button[data-tab]');
+        if (button) {
+            currentTab = button.dataset.tab;
             updateActiveTab();
         }
     });
@@ -996,7 +989,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveNav();
         updateContent();
         initSoftSkillsChart();
-        updateTechLink();
 
         window.addEventListener('resize', () => {
              if (softSkillsChart) {
