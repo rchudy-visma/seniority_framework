@@ -34,6 +34,26 @@
             }
         }
         /* Navigation Buttons (Seniority) */
+        .level-band {
+            background-color: rgba(241, 243, 243, 0.96); /* Cloud */
+            transition: box-shadow 0.2s ease;
+        }
+        .level-band.stuck {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        /* Heading labels: which level a section shows, or that it applies to all */
+        .level-pill, .all-levels-pill {
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+            padding: 0.125rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            line-height: 1.25rem;
+            font-weight: 600;
+        }
+        .level-pill { background-color: #005581; color: #FFFFFF; }
+        .all-levels-pill { background-color: #F1F3F3; color: #4B5563; border: 1px solid #D1D5DB; }
         .nav-button {
             transition: all 0.2s ease;
             border: 1px solid #D1D5DB; /* Lighter grey border */
@@ -139,7 +159,8 @@
             <p class="mt-2 text-lg text-gray-600">An interactive guide to career growth and expectations at Visma Labs.</p>
         </header>
 
-        <nav id="seniority-nav" class="flex justify-center gap-2 md:gap-4 mb-10">
+        <!-- Sticky level band: the level is the lens for every section, so it stays in view -->
+        <nav id="seniority-nav" class="level-band sticky top-0 z-20 flex justify-center items-center gap-2 md:gap-4 mb-8 py-3 -mx-4 sm:-mx-6 lg:-mx-8" aria-label="Seniority level">
             <button data-level="junior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Junior</button>
             <button data-level="medior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Medior</button>
             <button data-level="senior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Senior</button>
@@ -161,7 +182,7 @@
             <div id="tabs-content">
                 <section id="responsibilities-content" class="content-section">
                      <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Foundational Duties</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Foundational Duties <span class="all-levels-pill">Applies to all levels</span></h2>
                         <p class="mt-1 text-gray-600">This section outlines the basic duties and responsibilities required of every employee at Visma Labs, regardless of their seniority level. These expectations, derived from labor laws and internal policies, form the professional foundation upon which all other skills are built.</p>
                     </div>
                     <div id="responsibilities-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
@@ -169,7 +190,7 @@
 
                 <section id="soft-skills-content" class="content-section">
                     <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Soft Skills Expectations</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Soft Skills Expectations <span class="level-pill" data-level-pill></span></h2>
                         <p class="mt-1 text-gray-600">Soft skills are crucial for effective collaboration and personal growth. This section explores how expectations in areas like communication, problem-solving, and teamwork evolve with seniority.</p>
                          <p class="mt-3 text-sm text-gray-500 bg-gray-50 p-3 rounded-md border border-gray-200">
                            <span class="font-semibold block mb-1">Chart Guide:</span> The radar chart shows the <span class="font-semibold text-[#005581]">expected proficiency level (1-5 scale)</span> for each skill at the selected seniority. A point further from the center means a higher expectation. Compare charts across levels to see how expectations grow.
@@ -185,7 +206,7 @@
 
                 <section id="hard-skills-content" class="content-section">
                      <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Hard Skills Framework</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Hard Skills Framework <span class="level-pill" data-level-pill></span></h2>
                         <p class="mt-1 text-gray-600">This section provides the specific technical expectations for each role. Select a technology, then click on a skill on the left to see its detailed competencies on the right.</p>
                     </div>
                     <div class="callout p-4 rounded-md mb-8">
@@ -221,16 +242,16 @@
                         <p class="mt-1 text-gray-600">How we expect engineers to use AI: a shared baseline for everyone, plus the focus and competencies for the selected seniority level.</p>
                     </div>
                     <div id="ai-principle" class="callout p-5 rounded-md mb-8"></div>
-                    <h3 class="text-lg font-bold mb-1 text-gray-800">Universal Baseline</h3>
+                    <h3 class="text-lg font-bold mb-1 text-gray-800">Universal Baseline <span class="all-levels-pill">Applies to all levels</span></h3>
                     <p class="text-gray-600 mb-4">Every engineer, at every level, is expected to develop these capabilities.</p>
                     <div id="ai-baseline" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"></div>
-                    <h3 class="text-lg font-bold mb-4 text-gray-800">Your Level's Focus</h3>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Your Level's Focus <span class="level-pill" data-level-pill></span></h3>
                     <div id="ai-role" class="p-5 rounded-lg border border-gray-200 bg-white shadow-sm"></div>
                 </section>
 
                 <section id="engagement-content" class="content-section">
                     <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Engagement & Initiative</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Engagement & Initiative <span class="level-pill" data-level-pill></span></h2>
                         <p class="mt-1 text-gray-600">Engagement goes beyond daily tasks; it's about contributing to our shared culture. This section illustrates how your involvement is expected to grow across the team, the local company, and the wider Visma group.</p>
                          <p class="mt-3 text-sm text-gray-500 bg-gray-50 p-3 rounded-md border border-gray-200">
                            <span class="font-semibold block mb-1">Chart Guide:</span> The bar chart shows the expected level of engagement (<span class="font-semibold text-[#005581]">1=Participant, 2=Contributor, 3=Leader</span>) in different areas.
@@ -246,13 +267,13 @@
 
                 <section id="growth-content" class="content-section">
                     <div class="mb-6">
-                        <h2 class="text-2xl font-bold text-gray-800">Path to the Next Level</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">Path to the Next Level <span class="level-pill" data-level-pill></span></h2>
                         <p class="mt-1 text-gray-600">Career development is a journey. This section outlines the key milestones and behavioral shifts required to advance from your current seniority level to the next, as well as the official promotion process.</p>
                     </div>
                     <div id="growth-list" class="space-y-4"></div>
 
                     <div class="mt-12 border-t border-gray-200 pt-8">
-                        <h2 class="text-2xl font-bold text-gray-800">The Promotion Process</h2>
+                        <h2 class="text-2xl font-bold text-gray-800">The Promotion Process <span class="all-levels-pill">Applies to all levels</span></h2>
                         <p class="mt-1 text-gray-600">This is the official process for requesting a promotion. The process is initiated by you in discussion with your manager.</p>
                         <p class="text-sm mt-2">For full details, see the official <a href="https://space.visma.com/pages/1h43hlt5l5metqsbqt/PromotionProcess/1hjc7d69p8130jljmd?locale=sk" target="_blank" rel="noopener" class="font-semibold text-[#005581] hover:text-[#004469] underline">Promotion Process on Space</a>.</p>
                         
@@ -317,9 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Chart Colors based on Visma Palette ---
     const vismaMarine = '#005581';
     const vismaMarineLight = 'rgba(0, 85, 129, 0.2)'; // Lighter for radar bg
-    const vismaCypressLight = 'rgba(0, 155, 170, 0.6)'; // Lighter for bars
-    const vismaMarineMedium = 'rgba(0, 68, 105, 0.6)'; // Medium Marine for bars
-    const vismaMarineDark = 'rgba(0, 40, 64, 0.4)'; // Darker Marine for bars
 
     const data = {
         responsibilities: [
@@ -687,6 +705,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let softSkillsChart, engagementChart;
     const levelNames = { junior: 'Junior', medior: 'Medior', senior: 'Senior' };
     const engagementLevels = { 1: 'Participant', 2: 'Contributor', 3: 'Leader' };
+    const nextLevelOf = { junior: 'medior', medior: 'senior', senior: null };
+    const vismaCypress = '#009BAA';
+    const vismaCypressGhost = 'rgba(0, 155, 170, 0.25)';
 
     const seniorityNav = document.getElementById('seniority-nav');
     const tabsNav = document.getElementById('tabs-nav');
@@ -758,9 +779,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateSoftSkills(softSkillsData) {
         document.getElementById('soft-skills-list').innerHTML = softSkillsData.details.map((s, i) => createCard(s.skill, s.desc, 'h3', `Expected: ${softSkillsData.scores[i]}/5`)).join('');
         document.getElementById('softSkillsChart').setAttribute('aria-label',
-            `Expected soft skill proficiency, ${levelNames[currentLevel]}, scale 1 to 5: ` + softSkillsData.details.map((s, i) => `${s.skill} ${softSkillsData.scores[i]}`).join(', '));
+            `Expected soft skill proficiency, ${levelNames[currentLevel]}, scale 1 to 5: ` + softSkillsData.details.map((s, i) => `${s.skill} ${softSkillsData.scores[i]}`).join(', ')
+            + (nextLevelOf[currentLevel] ? `. ${levelNames[nextLevelOf[currentLevel]]} (next level): ` + data.levels[nextLevelOf[currentLevel]].softSkills.scores.join(', ') : ''));
         if (softSkillsChart) {
-            softSkillsChart.data.datasets[0].data = softSkillsData.scores;
+            const next = nextLevelOf[currentLevel];
+            const [current, nextSet] = softSkillsChart.data.datasets;
+            current.data = softSkillsData.scores;
+            current.label = levelNames[currentLevel];
+            nextSet.data = next ? data.levels[next].softSkills.scores : [];
+            nextSet.label = next ? `${levelNames[next]} (next level)` : '';
+            nextSet.hidden = !next;
+            softSkillsChart.options.plugins.legend.display = !!next;
             softSkillsChart.options.scales.r.pointLabels.font.size = window.innerWidth < 768 ? 10 : 12;
             softSkillsChart.update();
         }
@@ -807,13 +836,21 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateEngagement(engagementData) {
         document.getElementById('engagement-list').innerHTML = engagementData.details.map((s, i) => createCard(s.area, s.desc, 'h3', engagementLevels[engagementData.scores[i]])).join('');
         document.getElementById('engagementChart').setAttribute('aria-label',
-            `Expected engagement, ${levelNames[currentLevel]}: ` + engagementData.details.map((s, i) => `${s.area} ${engagementLevels[engagementData.scores[i]]}`).join(', '));
+            `Expected engagement, ${levelNames[currentLevel]}: ` + engagementData.details.map((s, i) => `${s.area} ${engagementLevels[engagementData.scores[i]]}`).join(', ')
+            + (nextLevelOf[currentLevel] ? `. ${levelNames[nextLevelOf[currentLevel]]} (next level): ` + data.levels[nextLevelOf[currentLevel]].engagement.scores.map(v => engagementLevels[v]).join(', ') : ''));
         if (engagementChart) {
             if (engagementChart.data.datasets[0].data.length !== engagementData.scores.length) {
                  engagementChart.destroy(); 
                  initEngagementChart(); 
             } else {
-                engagementChart.data.datasets[0].data = engagementData.scores;
+                const next = nextLevelOf[currentLevel];
+                const [current, nextSet] = engagementChart.data.datasets;
+                current.data = engagementData.scores;
+                current.label = levelNames[currentLevel];
+                nextSet.data = next ? data.levels[next].engagement.scores : [];
+                nextSet.label = next ? `${levelNames[next]} (next level)` : '';
+                nextSet.hidden = !next;
+                engagementChart.options.plugins.legend.display = !!next;
                 engagementChart.update();
             }
         } else {
@@ -830,18 +867,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('ai-role').innerHTML = `
             <h4 class="text-lg font-bold text-[#005581]">${levelNames[currentLevel]} Engineer · ${role.stage}</h4>
-            <p class="text-sm font-semibold text-[#007A86] mt-1">${role.mainFocus}</p>
             <p class="text-gray-800 font-semibold mt-3">Focus: ${role.focus}</p>
             <ul class="list-disc list-outside space-y-1 mt-2 ml-5">${role.points.map(p => `<li class="text-gray-600">${p}</li>`).join('')}</ul>
             <div class="mt-6 pt-5 border-t border-gray-200">
                 <h4 class="font-bold text-gray-800 mb-3">Competencies</h4>
-                <dl class="divide-y divide-gray-100">${ai.matrix.map(row => `
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-2">
-                        <dt class="font-semibold text-gray-800">${row.competency}</dt>
-                        <dd class="sm:col-span-2 text-gray-600">${row[currentLevel]}</dd>
-                    </div>`).join('')}
-                </dl>
+                ${createCompetencyTable(ai.matrix)}
             </div>`;
+    }
+
+    // "Now → next": the selected level beside the next one, so the change is visible without toggling.
+    function createCompetencyTable(matrix) {
+        const next = nextLevelOf[currentLevel];
+        const th = 'text-left text-xs font-semibold uppercase tracking-wide py-2 px-3';
+        const head = `<thead><tr class="border-b border-gray-200">
+            <th scope="col" class="${th} text-gray-500 w-1/4">Competency</th>
+            <th scope="col" class="${th} text-[#005581]">${levelNames[currentLevel]} (selected)</th>
+            ${next ? `<th scope="col" class="${th} text-[#007A86] bg-[#E6F5F7]">${levelNames[next]} (next level)</th>` : ''}
+        </tr></thead>`;
+        const rows = matrix.map(row => `<tr class="border-b border-gray-100 align-top">
+            <th scope="row" class="text-left font-semibold text-gray-800 py-2 px-3">${row.competency}</th>
+            <td class="text-gray-600 py-2 px-3">${row[currentLevel]}</td>
+            ${next ? `<td class="text-gray-700 py-2 px-3 bg-[#E6F5F7]">${row[next]}</td>` : ''}
+        </tr>`).join('');
+        return `<table class="w-full border-collapse">${head}<tbody>${rows}</tbody></table>`;
     }
 
     function updateGrowthPath(growthData) {
@@ -849,6 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateActiveNav() {
+        document.querySelectorAll('[data-level-pill]').forEach(el => { el.textContent = levelNames[currentLevel]; });
         seniorityNav.querySelectorAll('button').forEach(btn => btn.classList.toggle('active', btn.dataset.level === currentLevel));
     }
 
@@ -880,7 +929,7 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: data.levels[currentLevel].softSkills.details.map(s => s.skill),
                 datasets: [{
-                    label: 'Expected Proficiency',
+                    label: levelNames[currentLevel],
                     data: data.levels[currentLevel].softSkills.scores,
                     backgroundColor: vismaMarineLight,
                     borderColor: vismaMarine,
@@ -888,6 +937,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     pointBorderColor: '#fff',
                     pointHoverBackgroundColor: '#fff',
                     pointHoverBorderColor: vismaMarine
+                }, {
+                    // Next level: outline only, so the current level stays the focus
+                    label: nextLevelOf[currentLevel] ? `${levelNames[nextLevelOf[currentLevel]]} (next level)` : '',
+                    data: nextLevelOf[currentLevel] ? data.levels[nextLevelOf[currentLevel]].softSkills.scores : [],
+                    hidden: !nextLevelOf[currentLevel],
+                    backgroundColor: 'transparent',
+                    borderColor: vismaCypress,
+                    borderDash: [6, 4],
+                    borderWidth: 2,
+                    pointRadius: 2,
+                    pointBackgroundColor: vismaCypress
                 }]
             },
             options: { 
@@ -911,7 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     } 
                 }, 
                 plugins: { 
-                    legend: { display: false },
+                    legend: { display: !!nextLevelOf[currentLevel], position: 'bottom', labels: { boxWidth: 14, color: '#374151' } },
                     tooltip: {
                          callbacks: {
                             label: function(context) {
@@ -937,9 +997,18 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: engagementData.details.map(d => d.area),
                 datasets: [{
+                    label: levelNames[currentLevel],
                     data: engagementData.scores,
-                    backgroundColor: [vismaCypressLight, vismaMarineMedium, vismaMarineDark],
+                    backgroundColor: vismaMarine,
                     borderWidth: 0
+                 }, {
+                    // Next level: a pale "ghost" bar beside the current one
+                    label: nextLevelOf[currentLevel] ? `${levelNames[nextLevelOf[currentLevel]]} (next level)` : '',
+                    data: nextLevelOf[currentLevel] ? data.levels[nextLevelOf[currentLevel]].engagement.scores : [],
+                    hidden: !nextLevelOf[currentLevel],
+                    backgroundColor: vismaCypressGhost,
+                    borderColor: vismaCypress,
+                    borderWidth: 1
                  }]
             },
             options: { 
@@ -962,7 +1031,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }, 
                 plugins: { 
-                    legend: { display: false }, 
+                    legend: { display: !!nextLevelOf[currentLevel], position: 'bottom', labels: { boxWidth: 14, color: '#374151' } }, 
                     tooltip: { enabled: false } 
                 } 
             }
@@ -1005,6 +1074,12 @@ document.addEventListener('DOMContentLoaded', () => {
         updateActiveNav();
         updateContent();
         initSoftSkillsChart();
+
+        // Shadow on the level band only once it is stuck to the top
+        const levelBandTop = seniorityNav.offsetTop;
+        const updateBandShadow = () => seniorityNav.classList.toggle('stuck', window.scrollY > levelBandTop);
+        window.addEventListener('scroll', updateBandShadow, { passive: true });
+        updateBandShadow();
 
         window.addEventListener('resize', () => {
              if (softSkillsChart) {
