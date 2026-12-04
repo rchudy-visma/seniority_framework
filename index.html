@@ -73,7 +73,11 @@
         
         /* Tab Buttons */
         .tab-button {
-            transition: all 0.2s ease;
+            /* Only colour and underline animate; animating font-weight shifts the neighbouring tabs */
+            transition: color 0.15s ease, border-color 0.15s ease;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
             border-bottom-width: 2px;
             border-color: transparent;
             color: #6B7280; /* Medium Grey */
@@ -82,6 +86,16 @@
              color: #374151; /* Darker Grey */
              border-bottom-color: #D1D5DB; /* Lighter Grey */
          }
+        /* Reserve the bold label's width so switching tabs never moves the row */
+        .tab-button::after {
+            content: attr(data-label);
+            font-weight: 600;
+            height: 0;
+            visibility: hidden;
+            overflow: hidden;
+            user-select: none;
+            pointer-events: none;
+        }
         .tab-button.active {
             color: #005581; /* Marine Blue */
             border-bottom-color: #005581; /* Marine Blue */
@@ -170,12 +184,12 @@
             
             <div class="border-b border-gray-200 mb-6">
                 <nav id="tabs-nav" class="-mb-px flex flex-wrap gap-x-6" aria-label="Tabs">
-                    <button data-tab="responsibilities" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Core Responsibilities</button>
-                    <button data-tab="soft-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Soft Skills</button>
-                    <button data-tab="hard-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Hard Skills</button>
-                    <button data-tab="ai-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">AI Skills</button>
-                    <button data-tab="engagement" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Engagement</button>
-                    <button data-tab="growth" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Growth Path</button>
+                    <button data-tab="responsibilities" data-label="Core Responsibilities" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Core Responsibilities</button>
+                    <button data-tab="soft-skills" data-label="Soft Skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Soft Skills</button>
+                    <button data-tab="hard-skills" data-label="Hard Skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Hard Skills</button>
+                    <button data-tab="ai-skills" data-label="AI Skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">AI Skills</button>
+                    <button data-tab="engagement" data-label="Engagement" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Engagement</button>
+                    <button data-tab="growth" data-label="Growth Path" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Growth Path</button>
                 </nav>
             </div>
 
