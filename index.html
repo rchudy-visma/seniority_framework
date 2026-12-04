@@ -11,7 +11,6 @@
     <!-- Visma Colors (approximated with Tailwind/Hex) -->
     <!-- Primary: Marine Blue #005581 -->
     <!-- Secondary: Cypress #009BAA -->
-    <!-- Accent: Rose #E6007E -->
     <!-- Neutrals: Black #000000, Cloud #F1F3F3, Chalk #FFFFFF -->
     
     <style>
@@ -88,6 +87,10 @@
             transform: translateY(-2px);
             box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
         }
+        .skill-card:focus-visible {
+            outline: 2px solid #005581;
+            outline-offset: 2px;
+        }
         .skill-card.active {
             border-color: #005581; /* Marine Blue */
             background-color: #E6F0F6; /* Lighter Marine Blue */
@@ -127,26 +130,26 @@
 
     </style>
 </head>
-<body class="text-gray-700"> <!-- Adjusted base text color slightly -->
+<body class="text-gray-700">
 
     <div class="container mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
 
-        <header class="text-center mb-10"> <!-- Increased margin -->
-            <h1 class="text-4xl font-bold text-[#005581]">Seniority Framework</h1> <!-- Marine Blue Heading -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-[#005581]">Seniority Framework</h1>
             <p class="mt-2 text-lg text-gray-600">An interactive guide to career growth and expectations at Visma Labs.</p>
         </header>
 
-        <nav id="seniority-nav" class="flex justify-center gap-2 md:gap-4 mb-10"> <!-- Increased margin -->
-            <button data-level="junior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Junior</button> <!-- Adjusted padding/rounding -->
+        <nav id="seniority-nav" class="flex justify-center gap-2 md:gap-4 mb-10">
+            <button data-level="junior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Junior</button>
             <button data-level="medior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Medior</button>
             <button data-level="senior" class="nav-button text-base font-semibold py-2 px-5 rounded-md">Senior</button>
         </nav>
 
-        <main id="main-content" class="bg-white p-6 sm:p-8 rounded-lg shadow-lg min-h-[600px]"> <!-- Adjusted padding/rounding -->
+        <main id="main-content" class="bg-white p-6 sm:p-8 rounded-lg shadow-lg min-h-[600px]">
             
             <div class="border-b border-gray-200 mb-6">
-                <nav id="tabs-nav" class="-mb-px flex flex-wrap gap-x-6" aria-label="Tabs"> <!-- Added gap -->
-                    <button data-tab="responsibilities" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Core Responsibilities</button> <!-- Adjusted padding -->
+                <nav id="tabs-nav" class="-mb-px flex flex-wrap gap-x-6" aria-label="Tabs">
+                    <button data-tab="responsibilities" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Core Responsibilities</button>
                     <button data-tab="soft-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Soft Skills</button>
                     <button data-tab="hard-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">Hard Skills</button>
                     <button data-tab="ai-skills" class="tab-button whitespace-nowrap py-3 px-1 font-medium text-sm">AI Skills</button>
@@ -174,9 +177,8 @@
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                         <div class="chart-container">
-                            <canvas id="softSkillsChart"></canvas>
+                            <canvas id="softSkillsChart" role="img"></canvas>
                         </div>
-                        <!-- Changed to a 2-column grid for the list -->
                         <div id="soft-skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                     </div>
                 </section>
@@ -186,7 +188,6 @@
                         <h2 class="text-2xl font-bold text-gray-800">Hard Skills Framework</h2>
                         <p class="mt-1 text-gray-600">This section provides the specific technical expectations for each role. Select a technology, then click on a skill on the left to see its detailed competencies on the right.</p>
                     </div>
-                     <!-- Enhanced Tech Selector Box -->
                     <div class="callout p-4 rounded-md mb-8">
                         <div class="flex items-start">
                              <div class="flex-shrink-0 pt-1">
@@ -196,7 +197,7 @@
                             </div>
                             <div class="ml-3 flex-grow">
                                 <label for="tech-select" class="block text-base font-semibold">Select Technology Stack</label>
-                                <select id="tech-select" name="tech-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-[#005581] focus:border-[#005581] sm:text-sm rounded-md shadow-sm"></select>
+                                <select id="tech-select" name="tech-select" class="mt-1 block w-full pl-3 pr-10 py-2 text-base bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#005581] focus:border-[#005581] sm:text-sm rounded-md shadow-sm"></select>
                                 <a id="tech-sheet-link" href="#" target="_blank" class="mt-3 inline-flex items-center text-sm font-semibold text-[#005581] hover:text-[#004469] underline" style="display: none;">
                                     View Full Technical Profile
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -206,9 +207,9 @@
                             </div>
                         </div>
                     </div>
-                    <div id="hard-skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"> <!-- Adjusted gap -->
+                    <div id="hard-skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div id="hard-skills-list" class="space-y-3"></div>
-                        <div id="hard-skills-details" class="p-5 rounded-lg border border-gray-200 bg-white min-h-[200px] shadow-sm"> <!-- Enhanced detail panel -->
+                        <div id="hard-skills-details" class="p-5 rounded-lg border border-gray-200 bg-white min-h-[200px] shadow-sm">
                             <p class="text-gray-500">Select a skill on the left to see more details.</p>
                         </div>
                     </div>
@@ -236,8 +237,8 @@
                         </p>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                         <div class="chart-container h-96">
-                            <canvas id="engagementChart"></canvas>
+                         <div class="chart-container">
+                            <canvas id="engagementChart" role="img"></canvas>
                         </div>
                         <div id="engagement-list" class="space-y-4"></div>
                     </div>
@@ -253,35 +254,35 @@
                     <div class="mt-12 border-t border-gray-200 pt-8">
                         <h2 class="text-2xl font-bold text-gray-800">The Promotion Process</h2>
                         <p class="mt-1 text-gray-600">This is the official process for requesting a promotion. The process is initiated by you in discussion with your manager.</p>
-                        <p class="text-sm mt-2">For full details, see the official <a href="https://space.visma.com/pages/1h43hlt5l5metqsbqt/PromotionProcess/1hjc7d69p8130jljmd?locale=sk" target="_blank">Promotion Process on Space</a>.</p>
+                        <p class="text-sm mt-2">For full details, see the official <a href="https://space.visma.com/pages/1h43hlt5l5metqsbqt/PromotionProcess/1hjc7d69p8130jljmd?locale=sk" target="_blank" rel="noopener" class="font-semibold text-[#005581] hover:text-[#004469] underline">Promotion Process on Space</a>.</p>
                         
                         <div class="mt-6 space-y-6">
                             <!-- Process Steps -->
                              <div class="flex items-start">
                                 <div class="step-number flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full text-white font-bold text-sm">1</div>
                                 <div class="ml-4">
-                                    <h4 class="font-semibold text-gray-800">Discussion with Manager</h4>
+                                    <h3 class="text-base font-semibold text-gray-800">Discussion with Manager</h3>
                                     <p class="text-gray-600 text-sm">You initiate a discussion about promotion with your direct manager. If you both agree, the manager contacts HR to start the process.</p>
                                 </div>
                             </div>
                             <div class="flex items-start">
                                 <div class="step-number flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full text-white font-bold text-sm">2</div>
                                 <div class="ml-4">
-                                    <h4 class="font-semibold text-gray-800">Mandatory Technical Interview</h4>
+                                    <h3 class="text-base font-semibold text-gray-800">Mandatory Technical Interview</h3>
                                     <p class="text-gray-600 text-sm">HR arranges a technical interview with an experienced interviewer to ensure your seniority is aligned with Visma-wide standards. This step is required for all promotions.</p>
                                 </div>
                             </div>
                              <div class="flex items-start">
                                 <div class="step-check flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full text-white font-bold text-lg">✓</div>
                                 <div class="ml-4">
-                                    <h4 class="font-semibold text-gray-800">Positive Outcome</h4>
+                                    <h3 class="text-base font-semibold text-gray-800">Positive Outcome</h3>
                                     <p class="text-gray-600 text-sm">Positive feedback from the interview is a prerequisite for promotion. The final decision, however, rests with your manager. If they approve the promotion, they will discuss the details (including salary) with HR, who will finalize the changes.</p>
                                 </div>
                             </div>
                              <div class="flex items-start">
                                 <div class="step-cross flex-shrink-0 flex items-center justify-center h-8 w-8 rounded-full text-white font-bold text-lg">!</div>
                                 <div class="ml-4">
-                                    <h4 class="font-semibold text-gray-800">Negative Outcome</h4>
+                                    <h3 class="text-base font-semibold text-gray-800">Negative Outcome</h3>
                                     <p class="text-gray-600 text-sm">If the interview indicates that you do not yet meet the requirements, you and your manager will set clear development goals for the next period (typically 1 year).</p>
                                 </div>
                             </div>
@@ -684,6 +685,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentTechnology = data.technologies[0].id;
     let selectedSkillIndex = 0;
     let softSkillsChart, engagementChart;
+    const levelNames = { junior: 'Junior', medior: 'Medior', senior: 'Senior' };
+    const engagementLevels = { 1: 'Participant', 2: 'Contributor', 3: 'Leader' };
 
     const seniorityNav = document.getElementById('seniority-nav');
     const tabsNav = document.getElementById('tabs-nav');
@@ -698,27 +701,30 @@ document.addEventListener('DOMContentLoaded', () => {
         return text.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-gray-100 text-[#004469] text-[0.9em]">$1</code>');
     }
 
-    function createCard(title, description) {
-        return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
+    // heading: 'h3' when the card sits directly under an h2, 'h4' under an h3.
+    // badge: optional visible score, so the chart's values are readable without the chart.
+    function createCard(title, description, heading = 'h3', badge = '') {
+        const badgeHtml = badge ? `<span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-[#E6F0F6] text-[#004469]">${badge}</span>` : '';
+        return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><div class="flex items-start justify-between gap-2"><${heading} class="text-base font-semibold text-gray-800">${title}</${heading}>${badgeHtml}</div><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
     }
 
     function createSkillCard(title, description, index) {
-        return `<div class="skill-card p-4 rounded-md border border-gray-200" data-index="${index}"><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
+        return `<button type="button" class="skill-card block w-full text-left p-4 rounded-md border border-gray-200" data-index="${index}" aria-pressed="false"><span class="block font-semibold text-gray-800">${title}</span><span class="block text-gray-600 text-sm mt-1">${formatCode(description)}</span></button>`;
     }
 
     function createGrowthItem(title, description) {
-         return `<div class="relative pl-5"><div class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full bg-[#005581]"></div><h4 class="font-semibold text-gray-800">${title}</h4><p class="text-gray-600">${description}</p></div>`;
+         return `<div class="relative pl-5"><div class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full bg-[#005581]"></div><h3 class="text-base font-semibold text-gray-800">${title}</h3><p class="text-gray-600">${description}</p></div>`;
     }
     
     function updateContent() {
         const levelData = data.levels[currentLevel];
+        updateActiveTab();
         updateResponsibilities();
         updateSoftSkills(levelData.softSkills);
         updateHardSkills();
         updateAiSkills();
         updateEngagement(levelData.engagement);
         updateGrowthPath(levelData.growth);
-        updateActiveTab();
         updateTechLink();
     }
     
@@ -750,7 +756,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateSoftSkills(softSkillsData) {
-        document.getElementById('soft-skills-list').innerHTML = softSkillsData.details.map(s => createCard(s.skill, s.desc)).join('');
+        document.getElementById('soft-skills-list').innerHTML = softSkillsData.details.map((s, i) => createCard(s.skill, s.desc, 'h3', `Expected: ${softSkillsData.scores[i]}/5`)).join('');
+        document.getElementById('softSkillsChart').setAttribute('aria-label',
+            `Expected soft skill proficiency, ${levelNames[currentLevel]}, scale 1 to 5: ` + softSkillsData.details.map((s, i) => `${s.skill} ${softSkillsData.scores[i]}`).join(', '));
         if (softSkillsChart) {
             softSkillsChart.data.datasets[0].data = softSkillsData.scores;
             softSkillsChart.options.scales.r.pointLabels.font.size = window.innerWidth < 768 ? 10 : 12;
@@ -767,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderSkillDetails();
         } else {
             const owner = data.technologies.find(t => t.id === currentTechnology)?.owner || 'the respective owner';
-            hardSkillsListEl.innerHTML = `<div class="p-4 rounded-md border border-gray-200 bg-gray-50"><h4 class="font-semibold text-gray-800">Coming Soon</h4><p class="text-gray-600 text-sm">The detailed Job Description for this technology is being prepared. Please contact ${owner} for more information.</p></div>`;
+            hardSkillsListEl.innerHTML = `<div class="p-4 rounded-md border border-gray-200 bg-gray-50"><h3 class="text-base font-semibold text-gray-800">Coming Soon</h3><p class="text-gray-600 text-sm">The detailed Job Description for this technology is being prepared. Please contact ${owner} for more information.</p></div>`;
             hardSkillsDetailsEl.innerHTML = `<p class="text-gray-500">Details will be available once the skills are defined.</p>`;
         }
     }
@@ -792,14 +800,17 @@ document.addEventListener('DOMContentLoaded', () => {
     function highlightSelectedSkill() {
         hardSkillsListEl.querySelectorAll('.skill-card').forEach((card, index) => {
             card.classList.toggle('active', index === selectedSkillIndex);
+            card.setAttribute('aria-pressed', String(index === selectedSkillIndex));
         });
     }
     
     function updateEngagement(engagementData) {
-        document.getElementById('engagement-list').innerHTML = engagementData.details.map(s => createCard(s.area, s.desc)).join('');
+        document.getElementById('engagement-list').innerHTML = engagementData.details.map((s, i) => createCard(s.area, s.desc, 'h3', engagementLevels[engagementData.scores[i]])).join('');
+        document.getElementById('engagementChart').setAttribute('aria-label',
+            `Expected engagement, ${levelNames[currentLevel]}: ` + engagementData.details.map((s, i) => `${s.area} ${engagementLevels[engagementData.scores[i]]}`).join(', '));
         if (engagementChart) {
             if (engagementChart.data.datasets[0].data.length !== engagementData.scores.length) {
-                 if (engagementChart) engagementChart.destroy(); 
+                 engagementChart.destroy(); 
                  initEngagementChart(); 
             } else {
                 engagementChart.data.datasets[0].data = engagementData.scores;
@@ -812,15 +823,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateAiSkills() {
         const ai = data.ai;
-        const levelNames = { junior: 'Junior', medior: 'Medior', senior: 'Senior' };
         const role = ai.roles[currentLevel];
 
         document.getElementById('ai-principle').innerHTML = `<h3 class="text-lg font-bold text-[#004469]">${ai.principle.title}</h3><p class="text-gray-700 mt-2">${ai.principle.desc}</p>`;
-        document.getElementById('ai-baseline').innerHTML = ai.baseline.map(b => createCard(b.title, b.desc)).join('');
+        document.getElementById('ai-baseline').innerHTML = ai.baseline.map(b => createCard(b.title, b.desc, 'h4')).join('');
 
         document.getElementById('ai-role').innerHTML = `
             <h4 class="text-lg font-bold text-[#005581]">${levelNames[currentLevel]} Engineer · ${role.stage}</h4>
-            <p class="text-sm font-semibold text-[#009BAA] mt-1">${role.mainFocus}</p>
+            <p class="text-sm font-semibold text-[#007A86] mt-1">${role.mainFocus}</p>
             <p class="text-gray-800 font-semibold mt-3">Focus: ${role.focus}</p>
             <ul class="list-disc list-outside space-y-1 mt-2 ml-5">${role.points.map(p => `<li class="text-gray-600">${p}</li>`).join('')}</ul>
             <div class="mt-6 pt-5 border-t border-gray-200">
@@ -857,7 +867,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // If the Chart.js CDN fails, hide the charts; the cards still carry every score.
+    const chartsAvailable = typeof window.Chart === 'function';
+    if (!chartsAvailable) document.querySelectorAll('.chart-container').forEach(el => { el.hidden = true; });
+
     function initSoftSkillsChart() {
+        if (!chartsAvailable) return;
         const ctx = document.getElementById('softSkillsChart').getContext('2d');
         const pointLabelSize = window.innerWidth < 768 ? 10 : 12;
         softSkillsChart = new Chart(ctx, {
@@ -913,6 +928,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function initEngagementChart() {
+        if (!chartsAvailable) return;
         const ctx = document.getElementById('engagementChart').getContext('2d');
         const engagementData = data.levels[currentLevel].engagement;
 
@@ -935,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         max: 3, 
                         ticks: { 
                             stepSize: 1, 
-                            callback: v => ({0:'',1:'Participant',2:'Contributor',3:'Leader'}[v]),
+                            callback: v => engagementLevels[v] || '',
                             color: '#6B7280' 
                         },
                          grid: { display: false }
