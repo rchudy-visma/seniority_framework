@@ -109,28 +109,6 @@
             display: block;
         }
         
-        /* Skill Cards */
-        .skill-card {
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            background-color: #FFFFFF; /* Chalk */
-            border: 1px solid #E5E7EB; /* Grey 200 */
-        }
-        .skill-card:hover {
-            border-color: #009BAA; /* Cypress */
-            transform: translateY(-2px);
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
-        }
-        .skill-card:focus-visible {
-            outline: 2px solid #005581;
-            outline-offset: 2px;
-        }
-        .skill-card.active {
-            border-color: #005581; /* Marine Blue */
-            background-color: #E6F0F6; /* Lighter Marine Blue */
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-        }
-        
         /* General Styling Updates */
         h1, h2, h3, h4 {
              font-weight: 700; /* Bolder headings */
@@ -155,7 +133,8 @@
             background-color: #E6F0F6; /* Lighter Marine */
             border-left: 4px solid #005581; /* Marine */
         }
-        .callout label { color: #004469; font-weight: 600;} /* Darker Marine for label */
+        .callout label { color: #004469; font-weight: 600;}
+        #ai-principle summary::-webkit-details-marker { display: none; } /* WebKit ignores list-style on summary */ /* Darker Marine for label */
         
         /* Promotion Process Steps */
         .step-number { background-color: #005581; } /* Marine */
@@ -221,7 +200,7 @@
                 <section id="hard-skills-content" class="content-section">
                      <div class="mb-6">
                         <h2 class="text-2xl font-bold text-gray-800">Hard Skills Framework <span class="level-pill" data-level-pill></span></h2>
-                        <p class="mt-1 text-gray-600">This section provides the specific technical expectations for each role. Select a technology, then click on a skill on the left to see its detailed competencies on the right.</p>
+                        <p class="mt-1 text-gray-600">This section provides the specific technical expectations for each role. Select a technology to see the skills expected at the selected level.</p>
                     </div>
                     <div class="callout p-4 rounded-md mb-8">
                         <div class="flex items-start">
@@ -242,12 +221,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="hard-skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div id="hard-skills-list" class="space-y-3"></div>
-                        <div id="hard-skills-details" class="p-5 rounded-lg border border-gray-200 bg-white min-h-[200px] shadow-sm">
-                            <p class="text-gray-500">Select a skill on the left to see more details.</p>
-                        </div>
-                    </div>
+                    <div id="hard-skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
 
                 <section id="ai-skills-content" class="content-section">
@@ -255,12 +229,13 @@
                         <h2 class="text-2xl font-bold text-gray-800">AI Skills</h2>
                         <p class="mt-1 text-gray-600">How we expect engineers to use AI: a shared baseline for everyone, plus the focus and competencies for the selected seniority level.</p>
                     </div>
-                    <div id="ai-principle" class="callout p-5 rounded-md mb-8"></div>
+                    <!-- The selected level leads; the long principle is collapsed so it doesn't push it below the fold -->
+                    <details id="ai-principle" class="callout rounded-md mb-8 group"></details>
+                    <h3 class="text-lg font-bold mb-4 text-gray-800">Your Level's Focus <span class="level-pill" data-level-pill></span></h3>
+                    <div id="ai-role" class="p-5 rounded-lg border border-gray-200 bg-white shadow-sm mb-10"></div>
                     <h3 class="text-lg font-bold mb-1 text-gray-800">Universal Baseline <span class="all-levels-pill">Applies to all levels</span></h3>
                     <p class="text-gray-600 mb-4">Every engineer, at every level, is expected to develop these capabilities.</p>
-                    <div id="ai-baseline" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10"></div>
-                    <h3 class="text-lg font-bold mb-4 text-gray-800">Your Level's Focus <span class="level-pill" data-level-pill></span></h3>
-                    <div id="ai-role" class="p-5 rounded-lg border border-gray-200 bg-white shadow-sm"></div>
+                    <div id="ai-baseline" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </section>
 
                 <section id="engagement-content" class="content-section">
@@ -715,7 +690,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentLevel = 'junior';
     let currentTab = 'responsibilities';
     let currentTechnology = data.technologies[0].id;
-    let selectedSkillIndex = 0;
     let softSkillsChart, engagementChart;
     const levelNames = { junior: 'Junior', medior: 'Medior', senior: 'Senior' };
     const engagementLevels = { 1: 'Participant', 2: 'Contributor', 3: 'Leader' };
@@ -728,7 +702,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabsContent = document.getElementById('tabs-content');
     const techSelect = document.getElementById('tech-select');
     const hardSkillsListEl = document.getElementById('hard-skills-list');
-    const hardSkillsDetailsEl = document.getElementById('hard-skills-details');
     const techSheetLinkEl = document.getElementById('tech-sheet-link');
 
     // Data strings mark code with `backticks`; render those spans as <code>.
@@ -743,8 +716,12 @@ document.addEventListener('DOMContentLoaded', () => {
         return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><div class="flex items-start justify-between gap-2"><${heading} class="text-base font-semibold text-gray-800">${title}</${heading}>${badgeHtml}</div><p class="text-gray-600 text-sm mt-1">${formatCode(description)}</p></div>`;
     }
 
-    function createSkillCard(title, description, index) {
-        return `<button type="button" class="skill-card block w-full text-left p-4 rounded-md border border-gray-200" data-index="${index}" aria-pressed="false"><span class="block font-semibold text-gray-800">${title}</span><span class="block text-gray-600 text-sm mt-1">${formatCode(description)}</span></button>`;
+    // Hard skill: summary plus its competencies, all visible (no click-to-reveal).
+    function createSkillCard(skill) {
+        const details = skill.details && skill.details.length > 0
+            ? `<ul class="list-disc list-outside space-y-1 mt-3 ml-5 text-gray-600 text-sm">${skill.details.map(d => `<li>${formatCode(d)}</li>`).join('')}</ul>`
+            : `<p class="text-gray-500 italic text-sm mt-3">No detailed competencies have been defined for this skill yet.</p>`;
+        return `<div class="p-4 rounded-md border border-gray-200 bg-white shadow-sm"><h3 class="text-base font-semibold text-gray-800">${skill.skill}</h3><p class="text-gray-600 text-sm mt-1">${formatCode(skill.desc)}</p>${details}</div>`;
     }
 
     function createGrowthItem(title, description) {
@@ -813,40 +790,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const hardSkillsData = data.levels[currentLevel].hardSkills[currentTechnology];
         
         if (hardSkillsData && hardSkillsData.length > 0) {
-            hardSkillsListEl.innerHTML = hardSkillsData.map((s, index) => createSkillCard(s.skill, s.desc, index)).join('');
-            selectedSkillIndex = 0;
-            renderSkillDetails();
+            hardSkillsListEl.innerHTML = hardSkillsData.map(createSkillCard).join('');
         } else {
             const owner = data.technologies.find(t => t.id === currentTechnology)?.owner || 'the respective owner';
             hardSkillsListEl.innerHTML = `<div class="p-4 rounded-md border border-gray-200 bg-gray-50"><h3 class="text-base font-semibold text-gray-800">Coming Soon</h3><p class="text-gray-600 text-sm">The detailed Job Description for this technology is being prepared. Please contact ${owner} for more information.</p></div>`;
-            hardSkillsDetailsEl.innerHTML = `<p class="text-gray-500">Details will be available once the skills are defined.</p>`;
         }
     }
 
-    function renderSkillDetails() {
-        const skillData = data.levels[currentLevel].hardSkills[currentTechnology]?.[selectedSkillIndex];
-        
-        if (skillData) {
-            let detailsHtml = `<h3 class="text-lg font-semibold mb-3 text-gray-800">${skillData.skill}</h3>`;
-            if (skillData.details && skillData.details.length > 0) {
-                detailsHtml += `<ul class="list-disc list-outside space-y-2 text-gray-600 ml-5">${skillData.details.map(d => `<li>${formatCode(d)}</li>`).join('')}</ul>`;
-            } else {
-                detailsHtml += `<p class="text-gray-500 italic">No detailed competencies have been defined for this skill yet.</p>`;
-            }
-            hardSkillsDetailsEl.innerHTML = detailsHtml;
-            highlightSelectedSkill();
-        } else {
-             hardSkillsDetailsEl.innerHTML = `<p class="text-gray-500">Select a skill on the left to see more details.</p>`;
-        }
-    }
-    
-    function highlightSelectedSkill() {
-        hardSkillsListEl.querySelectorAll('.skill-card').forEach((card, index) => {
-            card.classList.toggle('active', index === selectedSkillIndex);
-            card.setAttribute('aria-pressed', String(index === selectedSkillIndex));
-        });
-    }
-    
     function updateEngagement(engagementData) {
         document.getElementById('engagement-list').innerHTML = engagementData.details.map((s, i) => createCard(s.area, s.desc, 'h3', engagementLevels[engagementData.scores[i]])).join('');
         document.getElementById('engagementChart').setAttribute('aria-label',
@@ -876,7 +826,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const ai = data.ai;
         const role = ai.roles[currentLevel];
 
-        document.getElementById('ai-principle').innerHTML = `<h3 class="text-lg font-bold text-[#004469]">${ai.principle.title}</h3><p class="text-gray-700 mt-2">${ai.principle.desc}</p>`;
+        document.getElementById('ai-principle').innerHTML = `
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer list-none">
+                <span class="text-base font-bold text-[#004469]">${ai.principle.title}</span>
+                <span class="shrink-0 text-sm font-semibold text-[#005581] underline"><span class="group-open:hidden">Read the principle</span><span class="hidden group-open:inline">Hide</span></span>
+            </summary>
+            <p class="text-gray-700 px-4 pb-4">${ai.principle.desc}</p>`;
         document.getElementById('ai-baseline').innerHTML = ai.baseline.map(b => createCard(b.title, b.desc, 'h4')).join('');
 
         document.getElementById('ai-role').innerHTML = `
@@ -1075,13 +1030,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTechLink();
     });
     
-    hardSkillsListEl.addEventListener('click', (e) => {
-        const card = e.target.closest('.skill-card');
-        if (card) {
-            selectedSkillIndex = parseInt(card.dataset.index);
-            renderSkillDetails();
-        }
-    });
 
     function init() {
         populateTechSelector();
